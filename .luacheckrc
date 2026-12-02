@@ -2,12 +2,12 @@
 std = "lua54"
 
 read_globals = {
-	"MOHO",
-	"LM",
 	"tolua",
 }
 
 globals = {
+	"MOHO",
+	"LM",
 	"ScriptName",
 	"MohoStudioMCP_Server",
 	"MohoStudioMCP_Poller",
