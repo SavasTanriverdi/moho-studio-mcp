@@ -1,4 +1,4 @@
--- Atomic, collision-free IPC server for Moho Studio MCP v3.1.0 using Moho's native BeginFileListing.
+-- Atomic, collision-free IPC server for Moho Studio MCP v3.1.1 using Moho's native BeginFileListing.
 
 local server = {}
 
@@ -12,7 +12,7 @@ local startedAt = ""
 local requestCount = 0
 
 local SEP = package.config:sub(1, 1)
-local VERSION = "3.1.0"
+local VERSION = "3.1.1"
 
 local DOC_LIFECYCLE_METHODS = {
 	["document.new"] = true,
@@ -116,17 +116,6 @@ local function ensureDir(dir)
 	local clean = dir:gsub("[/\\]+$", "")
 	if LM and LM.CreateDir then
 		pcall(function() LM.CreateDir(clean) end)
-		return
-	end
-	local cmd
-	if SEP == "\\" then
-		cmd = 'cmd /c if not exist "' .. clean .. '" mkdir "' .. clean .. '" 2>NUL'
-	else
-		cmd = 'mkdir -p "' .. clean .. '" 2>/dev/null'
-	end
-	local h = io.popen(cmd)
-	if h then
-		h:close()
 	end
 end
 
@@ -288,9 +277,8 @@ function server.poll(moho, dispatchSource)
 			local reqPath = ipcDir .. fname
 			local content = readFile(reqPath)
 			if content and #content > 0 then
-				if dispatchSource == "draw" and isDocLifecycleRequest(content) then
-					-- Document lifecycle calls must run on HandleMessage/Run UI command stack, never DrawMe
-				else
+				-- Document lifecycle calls must run on HandleMessage/Run UI command stack, never DrawMe
+				if not (dispatchSource == "draw" and isDocLifecycleRequest(content)) then
 					-- Claim/delete request before dispatch so a re-entrant repaint never double-executes it
 					os.remove(reqPath)
 					local reqId = fname:match("^req_(.+)%.json$")

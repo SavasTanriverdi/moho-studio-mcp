@@ -1249,7 +1249,7 @@ function animation.timelineMarkers(moho, params)
 	local scope = string.lower(tostring(params.scope or ((params.layerId ~= nil or params.layerName ~= nil or params.layerUuid ~= nil) and "layer" or "document")))
 	local op = string.lower(tostring(params.operation or "list"))
 
-	local markerCh = nil
+	local markerCh
 	local targetLayer = nil
 	local targetLayerId = -1
 	if scope == "layer" then

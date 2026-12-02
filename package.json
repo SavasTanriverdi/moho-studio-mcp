@@ -1,7 +1,7 @@
 {
   "name": "moho-studio-mcp",
   "mcpName": "io.github.SavasTanriverdi/moho-studio-mcp",
-  "version": "3.1.0",
+  "version": "3.1.1",
   "description": "Zero-dependency MCP server and Moho Pro 14.4 Lua 5.4 plugin for live 2D animation authoring, rigging, lip-sync, Smart Warp, Styles, glTF 2.0 export, and headless CLI rendering",
   "type": "module",
   "main": "src/server.mjs",

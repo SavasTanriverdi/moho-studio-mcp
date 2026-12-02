@@ -36,7 +36,7 @@ async function run() {
       params: {
         protocolVersion: "2025-03-26",
         capabilities: {},
-        clientInfo: { name: "test-client", version: "3.1.0" },
+        clientInfo: { name: "test-client", version: "3.1.1" },
       },
     },
     { jsonrpc: "2.0", method: "notifications/initialized" },
@@ -56,7 +56,7 @@ async function run() {
   const init = lines[0];
   assert.equal(init.result.protocolVersion, "2025-03-26");
   assert.equal(init.result.serverInfo.name, "moho-studio-mcp");
-  assert.equal(init.result.serverInfo.version, "3.1.0");
+  assert.equal(init.result.serverInfo.version, "3.1.1");
   assert.ok(init.result.capabilities.tools);
   assert.ok(init.result.capabilities.resources);
   assert.ok(init.result.capabilities.prompts);
@@ -193,7 +193,7 @@ async function run() {
   const resList = lines[3];
   assert.equal(resList.result.resources.length, 2);
   const resGuide = lines[4];
-  assert.ok(resGuide.result.contents[0].text.includes("Moho Studio MCP v3.1.0 Quick Guide"));
+  assert.ok(resGuide.result.contents[0].text.includes("Moho Studio MCP v3.1.1 Quick Guide"));
   assert.ok(resGuide.result.contents[0].text.includes("rig_audit"));
   assert.ok(resGuide.result.contents[0].text.includes("switch_importLipSync"));
 

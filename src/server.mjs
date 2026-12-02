@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Zero-dependency Node.js 20+ stdio MCP server and setup CLI for Moho Studio MCP v3.1.0.
+// Zero-dependency Node.js 20+ stdio MCP server and setup CLI for Moho Studio MCP v3.1.1.
 
 import fs from "node:fs";
 import readline from "node:readline";
@@ -50,7 +50,7 @@ const SERVER_INSTRUCTIONS = [
 ].join(" ");
 
 const GUIDE_TEXT = [
-  "# Moho Studio MCP v3.1.0 Quick Guide",
+  `# Moho Studio MCP v${SERVER_INFO.version} Quick Guide`,
   `- Active tool profile: \`${ACTIVE_PROFILE}\` (${ACTIVE_TOOLS.length} tools listed; set \`MOHO_STUDIO_TOOLS=full|core|rigging|animation|vector\` or \`--tools <profile>\` to adjust context size).`,
   "- Read `moho-studio://playbook` first for 16 Moho Pro 14.4 rigging, character performance, shading, animation, glTF, and Lua safety rules.",
   "- Start every live session with `moho_status` to confirm Moho Pro 14.4 connectivity.",

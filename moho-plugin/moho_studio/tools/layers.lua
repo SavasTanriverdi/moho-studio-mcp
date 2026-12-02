@@ -302,7 +302,7 @@ function layers.duplicateLayer(moho, params)
 end
 
 function layers.reparent(moho, params)
-	local layer, id, err = helpers.resolveLayer(moho, params)
+	local layer, _, err = helpers.resolveLayer(moho, params)
 	if not layer then
 		return nil, err
 	end
@@ -676,7 +676,7 @@ function layers.setWarpLayer(moho, params)
 	end
 	local warpL = nil
 	if params.warpLayerId ~= nil or params.warpLayerName ~= nil then
-		local werr
+		local _, werr
 		warpL, _, werr = helpers.resolveLayer(moho, {
 			layerId = params.warpLayerId,
 			layerName = params.warpLayerName,
@@ -1063,7 +1063,7 @@ function layers.setLayerOrder(moho, params)
 end
 
 function layers.convertType(moho, params)
-	local srcLayer, srcId, err = helpers.resolveLayer(moho, params)
+	local srcLayer, _, err = helpers.resolveLayer(moho, params)
 	if not srcLayer then
 		return nil, err
 	end
@@ -1308,7 +1308,7 @@ function layers.followPath(moho, params)
 			attached = false,
 		}
 	elseif params.followLayerId ~= nil or params.followLayerName ~= nil then
-		local fl, fid, ferr = helpers.resolveLayer(moho, {
+		local fl, _, ferr = helpers.resolveLayer(moho, {
 			layerId = params.followLayerId,
 			layerName = params.followLayerName,
 		})
@@ -1419,7 +1419,7 @@ function layers.referenceManage(moho, params)
 	elseif op == "update_reference" then
 		helpers.prepUndo(moho, layer, true)
 		local opts = MOHO and MOHO.MohoLayerRefSyncOptions and MOHO.MohoLayerRefSyncOptions:new_local() or nil
-		local updated = false
+		local updated
 		if opts and layer.UpdateReferencedLayer then
 			opts.fAddNewLayers = (params.addNewLayers ~= false)
 			opts.fRemoveMissingLayers = (params.removeMissingLayers ~= false)

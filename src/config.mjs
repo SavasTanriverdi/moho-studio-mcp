@@ -3,7 +3,7 @@ import path from "node:path";
 
 export const SERVER_INFO = {
   name: "moho-studio-mcp",
-  version: "3.1.0",
+  version: "3.1.1",
 };
 
 export const PROTOCOL_VERSION = "2025-03-26";

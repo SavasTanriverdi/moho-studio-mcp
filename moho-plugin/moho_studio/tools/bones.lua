@@ -263,7 +263,7 @@ end
 
 --- Create a bone using world coordinates (headX/Y, tailX/Y), geometry refs (headRef, tailRef), or local (x/y, angleDeg, length).
 function bones.create(moho, params)
-	local skel, layer, lid, err = resolveSkeleton(moho, params)
+	local skel, layer, _, err = resolveSkeleton(moho, params)
 	if not skel then
 		return nil, err
 	end
@@ -399,7 +399,7 @@ function bones.deleteBone(moho, params)
 end
 
 function bones.setTransform(moho, params)
-	local skel, layer, lid, err = resolveSkeleton(moho, params)
+	local skel, layer, _, err = resolveSkeleton(moho, params)
 	if not skel then
 		return nil, err
 	end
@@ -462,7 +462,7 @@ function bones.setTransform(moho, params)
 end
 
 function bones.setProperties(moho, params)
-	local skel, layer, lid, err = resolveSkeleton(moho, params)
+	local skel, layer, _, err = resolveSkeleton(moho, params)
 	if not skel then
 		return nil, err
 	end
@@ -767,7 +767,7 @@ function bones.listGroups(moho, params)
 end
 
 function bones.manageGroup(moho, params)
-	local skel, layer, lid, err = resolveSkeleton(moho, params)
+	local skel, layer, _, err = resolveSkeleton(moho, params)
 	if not skel then
 		return nil, err
 	end
@@ -897,7 +897,7 @@ end
 -- --- Wind & Gravity Dynamics on BoneLayer ---
 
 function bones.setWind(moho, params)
-	local skel, boneLayer, lid, err = resolveSkeleton(moho, params)
+	local _, boneLayer, lid, err = resolveSkeleton(moho, params)
 	if not boneLayer then
 		return nil, err
 	end

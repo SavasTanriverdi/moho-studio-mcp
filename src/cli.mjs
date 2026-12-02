@@ -1,4 +1,4 @@
-// Pure Node.js ESM setup CLI and diagnostics for Moho Studio MCP v3.1.0 (zero external dependencies).
+// Pure Node.js ESM setup CLI and diagnostics for Moho Studio MCP v3.1.1 (zero external dependencies).
 
 import crypto from "node:crypto";
 import fs from "node:fs";

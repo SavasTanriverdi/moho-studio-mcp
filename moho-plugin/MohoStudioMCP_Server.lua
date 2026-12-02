@@ -1,5 +1,5 @@
 -- **************************************************
--- Moho Studio MCP v3.1.0 - Menu Server Script (Moho Pro 14.4 / Lua 5.4)
+-- Moho Studio MCP v3.1.1 - Menu Server Script (Moho Pro 14.4 / Lua 5.4)
 -- **************************************************
 
 ScriptName = "MohoStudioMCP_Server"
@@ -19,11 +19,11 @@ function MohoStudioMCP_Server:Name()
 end
 
 function MohoStudioMCP_Server:Version()
-	return "3.1.0"
+	return "3.1.1"
 end
 
 function MohoStudioMCP_Server:Description()
-	return "Start/Stop Moho Studio MCP v3.1.0 server for full live MCP client control"
+	return "Start/Stop Moho Studio MCP v3.1.1 server for full live MCP client control"
 end
 
 function MohoStudioMCP_Server:Creator()
@@ -201,7 +201,7 @@ local function loadModules(baseDir)
 	for i = 1, #regs do
 		srv.registerHandler(regs[i][1], regs[i][2])
 	end
-	print("[MohoStudioMCP] Registered " .. tostring(#regs) .. " live v3.1.0 handlers")
+	print("[MohoStudioMCP] Registered " .. tostring(#regs) .. " live v3.1.1 handlers")
 
 	MohoStudioMCP_Server.server = srv
 	MohoStudioMCP_Server.isLoaded = true
@@ -368,7 +368,7 @@ function MohoStudioMCP_Server:Run(moho)
 			srv.poll(moho, "command")
 			LM.GUI.Alert(
 				LM.GUI.ALERT_INFO,
-				"MohoStudioMCP Server v3.1.0 started!",
+				"MohoStudioMCP Server v3.1.1 started!",
 				"IPC directory: " .. srv.getInfo().ipcDir,
 				"82 tools ready (crash-safe HandleMessage MCP Sync + DrawMe).",
 				MOHO.Localize("/Scripts/OK=OK"),

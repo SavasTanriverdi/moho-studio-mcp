@@ -1522,7 +1522,7 @@ function meshTools.createSmartWarp(moho, params)
 	local appendingCurver = isCurver and (params.appendToLayerId ~= nil or params.appendToLayerName ~= nil)
 	local warpLayer
 	if appendingCurver then
-		local aerr
+		local _, aerr
 		warpLayer, _, aerr = helpers.resolveLayer(moho, {
 			layerId = params.appendToLayerId,
 			layerName = params.appendToLayerName,
@@ -1909,7 +1909,7 @@ function meshTools.setCurveProfile(moho, params)
 	elseif params.profileLayerId ~= nil or params.profileLayerName ~= nil or params.profileCurveId ~= nil then
 		local pLayer = layer
 		if params.profileLayerId ~= nil or params.profileLayerName ~= nil then
-			local perr
+			local _, perr
 			pLayer, _, perr = helpers.resolveLayer(moho, {
 				layerId = params.profileLayerId,
 				layerName = params.profileLayerName,
@@ -1961,7 +1961,7 @@ end
 --- Moho 14 Liquid Shapes authoring (set_combo, combine, bake).
 function meshTools.liquidShapes(moho, params)
 	params = params or {}
-	local layer, id, err = helpers.resolveLayer(moho, params)
+	local layer, _, err = helpers.resolveLayer(moho, params)
 	if not layer then
 		return nil, err
 	end

@@ -1001,11 +1001,9 @@ function styleTools.manage(moho, params)
 			opts = iOpts,
 		})
 
-		local stIdx = -1
-		local stName = styleTools.readStyleName(st)
 		local stUuid = helpers.readLmString(safeField(st, "fUUID"))
-		_, stIdx, stName, stUuid = styleTools.resolveDocStyle(doc, stUuid ~= "" and stUuid or styleName)
-		local bindKey = (stUuid ~= "" and stUuid) or styleName
+		local _, stIdx, _, resolvedUuid = styleTools.resolveDocStyle(doc, stUuid ~= "" and stUuid or styleName)
+		local bindKey = (resolvedUuid and resolvedUuid ~= "" and resolvedUuid) or styleName
 
 		local scope = string.lower(tostring(params.scope or "document"))
 		local matchFill = (srcShape.fHasFill == true)

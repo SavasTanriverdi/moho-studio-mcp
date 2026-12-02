@@ -568,9 +568,9 @@ function special.switchImportLipSync(moho, params)
 		rawText = params.data
 	end
 
-	local rawCues = nil
-	local detectedFormat = nil
-	local frameOffset = nil
+	local rawCues
+	local detectedFormat
+	local frameOffset
 
 	if type(params.cues) == "table" and #params.cues > 0 then
 		detectedFormat = "cues"

@@ -111,7 +111,7 @@ function gltfTools.exportGltf(moho, params)
 		docDir = docPath:sub(1, math.max(0, #docPath - #docName))
 	end
 
-	local targetDir = ""
+	local targetDir
 	if type(params.outputDir) == "string" and #params.outputDir > 0 then
 		targetDir = normalizeFolderWithSlash(params.outputDir)
 	elseif docDir ~= "" then

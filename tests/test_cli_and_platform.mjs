@@ -83,7 +83,7 @@ function run() {
     fs.mkdirSync(fakeIpc, { recursive: true });
     fs.writeFileSync(
       path.join(fakeIpc, "status.json"),
-      JSON.stringify({ running: true, version: "3.1.0", mohoVersion: "14.4", startedAt: "2026-01-01T00:00:00Z" }),
+      JSON.stringify({ running: true, version: "3.1.1", mohoVersion: "14.4", startedAt: "2026-01-01T00:00:00Z" }),
       "utf8"
     );
     const docAfter = runDoctor({ mohoScriptsDir: fakeScripts, ipcDir: fakeIpc, homeDir: fakeHome });
@@ -137,7 +137,7 @@ function run() {
 
     // 9. Subprocess CLI smoke tests (--version, subcommand --help, doctor --json, invalid --tools)
     const verOut = execFileSync(process.execPath, [serverPath, "--version"], { encoding: "utf8" }).trim();
-    assert.equal(verOut, "moho-studio-mcp 3.1.0");
+    assert.equal(verOut, "moho-studio-mcp 3.1.1");
 
     const helpInstall = execFileSync(process.execPath, [serverPath, "install", "--help"], { encoding: "utf8" });
     assert.ok(helpInstall.includes("moho-studio-mcp install"));
@@ -156,7 +156,7 @@ function run() {
       { encoding: "utf8" }
     );
     const parsedDoctor = JSON.parse(doctorOut);
-    assert.equal(parsedDoctor.server.version, "3.1.0");
+    assert.equal(parsedDoctor.server.version, "3.1.1");
     assert.equal(parsedDoctor.plugin.state, "outdated");
 
     console.log("PASS test_cli_and_platform: CLI install/doctor/backups + macOS helpers + tool profiles OK");

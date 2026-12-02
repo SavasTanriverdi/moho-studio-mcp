@@ -2,7 +2,12 @@
 
 All notable changes to `moho-studio-mcp` are documented in this file.
 
-## [Unreleased]
+## [3.1.1] - 2026-12-02
+
+### Security & Hardening
+- Removed the unused `io.popen` shell fallback in `moho-plugin/moho_studio/server.lua` `ensureDir()`, relying strictly on Moho's native `LM.CreateDir` and the Node host so the Lua plugin contains zero OS shell execution calls.
+- Fixed four undeclared global `_` leaks in `layers.lua`, `mesh.lua` (2x), and `styles.lua`, removed an empty `if` branch in `server.lua`, and cleaned up redundant unused local assignments across the Lua plugin.
+- Pinned all GitHub Actions in `.github/workflows/ci.yml` to immutable commit SHAs with `permissions: contents: read` and `persist-credentials: false`, added weekly `.github/dependabot.yml` updates for `github-actions`, and added a calibrated `.luacheckrc` + `luacheck` CI job (thanks to `@tmansuroglu` for the audit and SHA-pinning work).
 
 ### Changed
 - Split `src/tools.mjs` into domain schema modules under `src/tools/` (`shared.mjs`, `system.mjs`, `document.mjs`, `layers.mjs`, `bones.mjs`, `animation.mjs`, `mesh.mjs`, `batch.mjs`) and extended `scripts/check_hygiene.py` to detect duplicate RPC declarations.
